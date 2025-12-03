@@ -1,0 +1,26 @@
+Password 12345 
+email   user@gmail.com
+
+CREATE TABLE accounts (
+    acc_id INT AUTO_INCREMENT PRIMARY KEY,
+    acc_title VARCHAR(100) NOT NULL,
+    acc_owner VARCHAR(100) NOT NULL,
+    acc_contact VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE products (
+    prod_id INT AUTO_INCREMENT PRIMARY KEY,
+    prod_title VARCHAR(100) NOT NULL
+);
+
+
+CREATE TABLE reminder (
+    rem_id INT AUTO_INCREMENT PRIMARY KEY,
+    acc_id INT NOT NULL,
+    prod_id INT NOT NULL,
+    expiry_date DATE NOT NULL,
+    paid_status TINYINT(1) DEFAULT 0,
+    remarks VARCHAR(255),
+    FOREIGN KEY (acc_id) REFERENCES accounts(acc_id) ON DELETE CASCADE,
+    FOREIGN KEY (prod_id) REFERENCES products(prod_id) ON DELETE CASCADE
+);
